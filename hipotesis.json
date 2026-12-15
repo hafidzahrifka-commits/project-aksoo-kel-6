@@ -1,0 +1,41 @@
+{
+  "waktu": "2026-12-10T16:23:09",
+  "sidik": "bae540650420",
+  "hipotesis": {
+    "W1-V2": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.5,
+      "alasan": "Threading cocok untuk workload I/O-bound karena ketika satu thread menunggu respons server, thread lain dapat menjalankan permintaan sehingga waktu tunggu dapat dikurangi."
+    },
+    "W1-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.0,
+      "alasan": "Multiprocessing memungkinkan beberapa process melakukan permintaan secara bersamaan, tetapi terdapat overhead pembuatan process dan komunikasi antarprocess."
+    },
+    "W1-V4": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.0,
+      "alasan": "Asyncio dapat menangani banyak permintaan I/O secara konkuren tanpa harus membuat thread untuk setiap permintaan, sehingga waktu tunggu server dapat dimanfaatkan."
+    },
+    "W2-V2": {
+      "prediksi": "lebih lambat",
+      "speedup_4_worker": 0.8,
+      "alasan": "Threading kurang efektif untuk workload CPU-bound karena GIL membatasi eksekusi bytecode Python sehingga beberapa thread tidak dapat memanfaatkan banyak core secara paralel."
+    },
+    "W2-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.5,
+      "alasan": "Multiprocessing menggunakan process terpisah yang memiliki GIL masing-masing sehingga pengolahan gambar dapat berjalan paralel pada beberapa core CPU."
+    },
+    "W2-V4a": {
+      "prediksi": "lebih lambat",
+      "speedup_4_worker": 0.8,
+      "alasan": "Coroutine asyncio yang menjalankan fungsi CPU secara langsung tidak memberikan paralelisme karena pekerjaan sinkron akan memblokir event loop sampai proses pengolahan gambar selesai."
+    },
+    "W2-V4b": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.3,
+      "alasan": "Run_in_executor dengan ProcessPoolExecutor memungkinkan pengolahan gambar dibagi ke beberapa process sehingga dapat memanfaatkan beberapa core CPU secara paralel."
+    }
+  }
+}

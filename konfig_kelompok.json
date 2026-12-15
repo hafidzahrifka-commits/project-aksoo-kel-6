@@ -1,0 +1,53 @@
+{
+  "kelompok": 6,
+  "anggota": [
+    [
+      "Hafidzah Rifka Zervinda",
+      "26031554174"
+    ],
+    [
+      "Amanda Ramadhani",
+      "26031554049"
+    ],
+    [
+      "M. Farel Maulana",
+      "26031554173"
+    ]
+  ],
+  "konfig": {
+    "seed": 6123,
+    "n_file": 200,
+    "delay_ms": [
+      40,
+      80
+    ],
+    "ukuran_kb": [
+      10,
+      20
+    ],
+    "n_gambar": 200,
+    "sisi_gambar": 64,
+    "ambang": 128,
+    "worker": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "ulangan": 5,
+    "metode_start": "spawn",
+    "mode_uji_cepat": false
+  },
+  "konfig_id": "c77f299f",
+  "spek": {
+    "python": "3.14.4",
+    "os": "Linux-5.10.16.3-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_logis": 2,
+    "cpu_fisik": 2,
+    "ram_gb": 3.2,
+    "gil_aktif": true
+  }
+}
